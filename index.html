@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bintang The Starss - Mesin Rumput X5000</title>
+  <style>
+    /* 🌿 Tema Menarik dan Modern */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f9b0f, #000000);
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      background: rgba(0, 128, 0, 0.9);
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    .container {
+      margin: 30px auto;
+      max-width: 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0,255,0,0.4);
+      backdrop-filter: blur(5px);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #00cc00, #009900);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #00ff00, #00aa00);
+      transform: scale(1.05);
+    }
+
+    .cart, .checkout, .thankyou {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,255,0,0.5);
+    }
+
+    input, textarea {
+      width: 90%;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 5px;
+    }
+
+    footer {
+      background: rgba(0, 100, 0, 0.9);
+      padding: 15px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      font-size: 14px;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <header>🌟 BINTANG THE STARSS 🌟<br><small>Menjual Mesin Rumput X5000</small></header>
+
+  <div class="container">
+    <img src="https://i.imgur.com/nkN8y3V.jpeg" alt="Mesin Rumput X5000">
+    <h2>Mesin Rumput X5000</h2>
+    <p><strong>Harga:</strong> Rp 1.500.000</p>
+    <button class="btn" onclick="addToCart()">🛒 Tambah ke Keranjang</button>
+
+    <div class="cart" id="cart">
+      <h3>Keranjang Belanja</h3>
+      <p>1x Mesin Rumput X5000 - Rp 1.500.000</p>
+      <button class="btn" onclick="checkout()">💳 Lanjut ke Checkout</button>
+    </div>
+
+    <div class="checkout" id="checkoutForm">
+      <h3>Form Pembelian</h3>
+      <label>Nama Pembeli:</label><br>
+      <input type="text" id="nama" placeholder="Masukkan nama Anda"><br>
+      <label>Alamat:</label><br>
+      <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea><br>
+      <label>Nomor HP:</label><br>
+      <input type="text" id="hp" placeholder="Masukkan nomor HP aktif"><br>
+      <button class="btn" onclick="selesai()">✅ Selesai</button>
+    </div>
+
+    <div class="thankyou" id="thankyou">
+      <h3>🎉 Terima Kasih! 🎉</h3>
+      <p>Pembelian Anda berhasil!</p>
+      <p>Kami akan segera menghubungi Anda untuk pengiriman produk.</p>
+    </div>
+  </div>
+
+  <footer>
+    📍 Alamat: Jl. Melanthon Siregar, Pematang Siantar<br>
+    📞 No. HP: 0812-3456-7890
+  </footer>
+
+  <script>
+    function addToCart() {
+      document.getElementById('cart').style.display = 'block';
+      alert("✅ Mesin Rumput X5000 ditambahkan ke keranjang!");
+    }
+
+    function checkout() {
+      document.getElementById('cart').style.display = 'none';
+      document.getElementById('checkoutForm').style.display = 'block';
+    }
+
+    function selesai() {
+      const nama = document.getElementById('nama').value;
+      const alamat = document.getElementById('alamat').value;
+      const hp = document.getElementById('hp').value;
+
+      if (!nama || !alamat || !hp) {
+        alert("⚠️ Mohon isi semua data pembeli!");
+        return;
+      }
+
+      document.getElementById('checkoutForm').style.display = 'none';
+      document.getElementById('thankyou').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
